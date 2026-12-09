@@ -222,7 +222,7 @@ function dae_nonisobaric!(res, du, u, tank::Tank1D, t)
         S_wall = tank.U_L * π * tank.d_o * (tank.T_air - T_L[k]) / AL[k] / (ρL * tank.cp_L)
         relax  = tank.alpha_neq * max(T_L[k] - T_i, zero(TT))
         dTL_calc[k] = ξL[k] * zi_dot * dTdz + αL * (d2Tdz + darea(tank, zL[k]) / AL[k] * dTdz) +
-                      S_wall + S_bot / (ρL * tank.cp_L) - relax
+                      S_wall - relax
         S_be += wL[k] * AL[k] * z_i * ρL * tank.cp_L * relax
     end
 
