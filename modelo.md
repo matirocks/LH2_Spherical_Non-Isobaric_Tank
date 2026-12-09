@@ -474,3 +474,35 @@ The model adapted CryoEvap, using the same methodology as previous works, by cal
 9. Linstrom, P. J., & Mallard, W. G. (Eds.). NIST Chemistry WebBook, NIST Standard Reference Database 69 (hydrogen phase-change data; Antoine form). (from the repository given by the course)
 
 
+## 9. Signed AI use declaration
+## Declaración de uso de IA (obligatoria; sección final de README.md, equivalente a la «última página» que exige el programa)
+
+* **Nombre:** ________________________
+* **Proyecto:** P___
+* **Fecha:** ________________________
+
+Marque lo que corresponda y complete la tabla:
+
+* [ ] No usé IA en este proyecto.
+* [x] Usé IA para escribir, depurar o modificar el código.
+* [x] Usé IA para documentar el código (comentarios, docstrings, instrucciones de ejecución).
+* [x] Usé IA para elaborar o mejorar figuras o el esquema físico.
+* [x] Usé IA para mejorar la estructura o la redacción del texto (uso desaconsejado; detalle abajo).
+* [ ] Otro uso (detalle abajo).
+
+| Herramienta (nombre y versión) | Para qué se usó | Archivos o secciones afectadas | Cómo verifiqué el resultado |
+| :--- | :--- | :--- | :--- |
+|Claude Sonnet 5.5, Chat GPT6 |Para la redacción ordenada del código principal mediante la matemática hecha por mi |LH2_1D_pressurization |Verifiqué consistencia física de los resultados y que se haya implementado todo lo que le pedí (todas las ecuaciones) |
+|Claude Sonnet 5.5 |Redacción modelo.md. Se uso exclusivamente despues de mandar un orden lógico de lo que se necesitaba, se usó meramente como una herramienta para ahorrar tiempo y ser mas eficiente, NO redacto partes que no fueron entregadas por mí a excepcion de las que estan marcadas (como ya se declaró en la sección 2.3) |modelo.md |Verifique punto por punto todo lo escrito, marcando todas las partes que agregó y eliminando las que no tenían sentido o que yo personalmente no entendía. |
+|Claude Sonnet 5.5|Creación del schematic físico. Esto fue a partir de un dibujo (pobremente hecho pero con todos los datos y detalles de subido) hecho a mano por mí. Se uso meramente para una mejor legibilidad dado que no considero que mi dibujo sea enteramente legible y entendible por cualquier persona. |physical_schematic.svg |Verifiqué que no haya cambiado nada de lo que le mandé y que fuese fiel al original creado por mí. |
+
+Además, según el programa, la declaración debe incluir:
+
+* **a)** Los prompts o conversaciones usados para todo uso de IA distinto del código (texto, figuras, esquema; si son extensos, expórtelos a la carpeta `ia/` del repositorio y enlácelos). Para el código basta indicar la herramienta y para qué se usó; no es necesario adjuntar sus prompts.
+* **b)** Cómo usó la información entregada por la IA para mejorar la entrega.
+* **c)** Una reflexión de un párrafo, escrita por usted, sobre la calidad, precisión, exactitud y especificidad de lo que entregó la IA, con al menos un ejemplo de error o limitación que detectó y cómo lo corrigió.
+
+Declaro que el texto de esta entrega es de mi autoría, que la información anterior es completa y veraz, y que puedo explicar todo el código entregado.
+
+* **Firma:** ___Matías José Zirulnik Hidalgo __
+
