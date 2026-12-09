@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Physical schematic of the closed spherical LH2 tank (1D liquid + 1D vapor model)</title>
+  <style>.s{baseline-shift:sub;font-size:75%}</style>
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe6ff"/>
+      <stop offset="1" stop-color="#6aa8ea"/>
+    </linearGradient>
+    <linearGradient id="vap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3de"/>
+      <stop offset="1" stop-color="#fffdf7"/>
+    </linearGradient>
+    <marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d62728"/></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#f28e00"/></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7b3fb5"/></marker>
+    <marker id="aBrown" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8c564b"/></marker>
+    <marker id="aTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#12a3a3"/></marker>
+    <marker id="aMag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c2185b"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2e9e44"/></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#555555"/></marker>
+  </defs>
+
+  <rect width="1200" height="780" fill="#ffffff"/>
+  <text x="40" y="30" font-size="18" font-weight="bold" fill="#1a1a1a">Closed spherical LH<tspan class="s">2</tspan> tank: 1D liquid + 1D vapor model</text>
+
+  <!-- insulation ring, phases, wall -->
+  <circle cx="400" cy="370" r="266" fill="none" stroke="#d9dde1" stroke-width="12"/>
+  <path d="M153.22,330 A250,250 0 1 0 646.78,330 Z" fill="url(#liq)"/>
+  <path d="M153.22,330 A250,250 0 0 1 646.78,330 Z" fill="url(#vap)"/>
+  <circle cx="400" cy="370" r="253" fill="none" stroke="#3c4043" stroke-width="6"/>
+
+  <!-- interface -->
+  <line x1="153.22" y1="330" x2="646.78" y2="330" stroke="#0b5394" stroke-width="3"/>
+  <line x1="646.78" y1="330" x2="722" y2="330" stroke="#0b5394" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="728" y="326" font-size="14" font-weight="bold" fill="#0b5394">Interface</text>
+  <text x="728" y="344" font-size="14" fill="#0b5394">z = z<tspan class="s">i</tspan>(t)</text>
+
+  <!-- phase labels -->
+  <text x="520" y="205" font-size="15" font-weight="bold" text-anchor="middle" fill="#8a5a00">VAPOR</text>
+  <text x="280" y="520" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f4e79">LIQUID</text>
+
+  <!-- node axis -->
+  <line x1="400" y1="120" x2="400" y2="620" stroke="#777777" stroke-width="1" stroke-dasharray="3 3"/>
+  <g fill="#ffffff" stroke="#333333" stroke-width="1.5">
+    <circle cx="400" cy="620" r="4"/>
+    <circle cx="400" cy="578.57" r="4"/>
+    <circle cx="400" cy="537.14" r="4"/>
+    <circle cx="400" cy="495.71" r="4"/>
+    <circle cx="400" cy="454.29" r="4"/>
+    <circle cx="400" cy="412.86" r="4"/>
+    <circle cx="400" cy="371.43" r="4"/>
+    <circle cx="400" cy="288" r="4"/>
+    <circle cx="400" cy="246" r="4"/>
+    <circle cx="400" cy="204" r="4"/>
+    <circle cx="400" cy="162" r="4"/>
+    <circle cx="400" cy="120" r="4"/>
+  </g>
+  <circle cx="400" cy="330" r="5.5" fill="#0b5394" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="412" y="606" font-size="12" fill="#444444">T<tspan class="s">L,1</tspan>: ∂T/∂ξ = 0 (pole)</text>
+  <text x="412" y="138" font-size="12" fill="#444444">T<tspan class="s">V,nV</tspan>: ∂T/∂ξ = 0 (pole)</text>
+  <text x="388" y="352" font-size="12" text-anchor="end" fill="#0b5394">T<tspan class="s">L,nL</tspan> = T<tspan class="s">V,1</tspan> = T<tspan class="s">sat</tspan>(P)</text>
+  <text x="390" y="470" font-size="12" text-anchor="end" fill="#444444">ξ<tspan class="s">L</tspan>: 0 → 1 (n<tspan class="s">L</tspan> nodes)</text>
+  <text x="390" y="215" font-size="12" text-anchor="end" fill="#444444">ξ<tspan class="s">V</tspan>: 0 → 1 (n<tspan class="s">V</tspan> nodes)</text>
+
+  <!-- wall heat leak arrows (vapor: 3, liquid: 3) -->
+  <g stroke="#d62728" stroke-width="3" fill="none">
+    <line x1="191.1" y1="121.1" x2="222" y2="158.1" marker-end="url(#aRed)"/>
+    <line x1="608.9" y1="121.1" x2="578" y2="158.1" marker-end="url(#aRed)"/>
+    <line x1="400" y1="45" x2="400" y2="93" marker-end="url(#aRed)"/>
+    <line x1="94.6" y1="481.2" x2="139.7" y2="464.7" marker-end="url(#aRed)"/>
+    <line x1="705.4" y1="481.2" x2="660.3" y2="464.7" marker-end="url(#aRed)"/>
+    <line x1="400" y1="695" x2="400" y2="647" marker-end="url(#aRed)"/>
+  </g>
+  <text x="410" y="62" font-size="12" fill="#d62728">U<tspan class="s">V</tspan> (T<tspan class="s">air</tspan> − T<tspan class="s">V</tspan>)</text>
+  <text x="672" y="500" font-size="12" fill="#d62728">U<tspan class="s">L</tspan> (T<tspan class="s">air</tspan> − T<tspan class="s">L</tspan>)</text>
+  <text x="96" y="503" font-size="13" fill="#d62728">T<tspan class="s">air</tspan></text>
+
+  <!-- interface fluxes -->
+  <line x1="270" y1="324" x2="270" y2="272" stroke="#2e9e44" stroke-width="3" marker-end="url(#aGreen)"/>
+  <text x="262" y="300" font-size="12" text-anchor="end" fill="#2e9e44">dB<tspan class="s">L</tspan>/dt</text>
+
+  <line x1="330" y1="272" x2="330" y2="324" stroke="#f28e00" stroke-width="3" marker-end="url(#aOrange)"/>
+  <text x="338" y="300" font-size="12" fill="#f28e00">Q<tspan class="s">VI</tspan></text>
+
+  <line x1="210" y1="235" x2="165" y2="320" stroke="#8c564b" stroke-width="3" marker-end="url(#aBrown)"/>
+  <text x="222" y="262" font-size="12" fill="#8c564b">η Q<tspan class="s">V,in</tspan></text>
+
+  <line x1="550" y1="324" x2="550" y2="272" stroke="#c2185b" stroke-width="3" marker-end="url(#aMag)"/>
+  <text x="558" y="300" font-size="12" fill="#c2185b">S<tspan class="s">bc</tspan></text>
+
+  <line x1="520" y1="336" x2="520" y2="390" stroke="#7b3fb5" stroke-width="3" marker-end="url(#aPurple)"/>
+  <text x="528" y="368" font-size="12" fill="#7b3fb5">Q<tspan class="s">IL</tspan></text>
+
+  <line x1="580" y1="420" x2="580" y2="338" stroke="#12a3a3" stroke-width="3" marker-end="url(#aTeal)"/>
+  <text x="588" y="396" font-size="12" fill="#12a3a3">S<tspan class="s">be</tspan></text>
+
+  <!-- dimensions -->
+  <g stroke="#555555" stroke-width="1.5">
+    <line x1="28" y1="616" x2="28" y2="124" marker-start="url(#aGray)" marker-end="url(#aGray)"/>
+    <line x1="62" y1="616" x2="62" y2="334" marker-start="url(#aGray)" marker-end="url(#aGray)"/>
+    <line x1="62" y1="326" x2="62" y2="124" marker-start="url(#aGray)" marker-end="url(#aGray)"/>
+  </g>
+  <g stroke="#999999" stroke-width="1">
+    <line x1="20" y1="620" x2="70" y2="620"/>
+    <line x1="20" y1="330" x2="70" y2="330"/>
+    <line x1="20" y1="120" x2="70" y2="120"/>
+  </g>
+  <text transform="translate(14,370) rotate(-90)" font-size="13" text-anchor="middle" fill="#333333">H = d<tspan class="s">i</tspan>  (z = 0 at the bottom pole)</text>
+  <text x="70" y="480" font-size="13" fill="#333333">z<tspan class="s">i</tspan></text>
+  <text x="70" y="228" font-size="13" fill="#333333">L<tspan class="s">dry</tspan></text>
+
+  <!-- bottom note: mass, momentum, energy -->
+  <rect x="40" y="706" width="760" height="64" rx="10" fill="#f3f6fb" stroke="#b7c4d6"/>
+  <text x="54" y="726" font-size="11.5" fill="#1a1a1a"><tspan font-weight="bold">Mass:</tspan> only the interface exchanges mass between phases (dB<tspan class="s">L</tspan>/dt); the tank is closed, so total mass and volume are fixed.</text>
+  <text x="54" y="744" font-size="11.5" fill="#1a1a1a"><tspan font-weight="bold">Momentum:</tspan> phases are quiescent (no bulk convection) and P is uniform; the only motion is the interface, dz<tspan class="s">i</tspan>/dt = dV<tspan class="s">L</tspan>/A<tspan class="s">i</tspan>.</text>
+  <text x="54" y="762" font-size="11.5" fill="#1a1a1a"><tspan font-weight="bold">Energy:</tspan> 1D conduction in each phase + wall heat leak from T<tspan class="s">air</tspan>; the interface balance gives dB<tspan class="s">L</tspan>/dt. Not to scale.</text>
+
+  <!-- legend panel -->
+  <rect x="830" y="30" width="350" height="720" rx="12" fill="#fafafa" stroke="#cccccc"/>
+  <text x="850" y="58" font-size="15" font-weight="bold" fill="#1a1a1a">Fluxes</text>
+
+  <line x1="850" y1="86" x2="890" y2="86" stroke="#d62728" stroke-width="3" marker-end="url(#aRed)"/>
+  <text x="900" y="90" font-size="12">Wall heat leak, U (T<tspan class="s">air</tspan> − T) per unit height</text>
+  <line x1="850" y1="108" x2="890" y2="108" stroke="#f28e00" stroke-width="3" marker-end="url(#aOrange)"/>
+  <text x="900" y="112" font-size="12">Q<tspan class="s">VI</tspan>: conduction vapor → interface</text>
+  <line x1="850" y1="130" x2="890" y2="130" stroke="#7b3fb5" stroke-width="3" marker-end="url(#aPurple)"/>
+  <text x="900" y="134" font-size="12">Q<tspan class="s">IL</tspan>: conduction interface → liquid</text>
+  <line x1="850" y1="152" x2="890" y2="152" stroke="#8c564b" stroke-width="3" marker-end="url(#aBrown)"/>
+  <text x="900" y="156" font-size="12">η Q<tspan class="s">V,in</tspan>: vapor-wall heat sent to interface</text>
+  <line x1="850" y1="174" x2="890" y2="174" stroke="#12a3a3" stroke-width="3" marker-end="url(#aTeal)"/>
+  <text x="900" y="178" font-size="12">S<tspan class="s">be</tspan>: relaxation of superheated liquid</text>
+  <line x1="850" y1="196" x2="890" y2="196" stroke="#c2185b" stroke-width="3" marker-end="url(#aMag)"/>
+  <text x="900" y="200" font-size="12">S<tspan class="s">bc</tspan>: heating of subcooled vapor</text>
+  <line x1="850" y1="218" x2="890" y2="218" stroke="#2e9e44" stroke-width="3" marker-end="url(#aGreen)"/>
+  <text x="900" y="222" font-size="12">dB<tspan class="s">L</tspan>/dt: evaporation rate</text>
+
+  <text x="850" y="252" font-size="15" font-weight="bold" fill="#1a1a1a">Interface energy balance</text>
+  <text x="845" y="274" font-size="11.5" fill="#1a1a1a">(dB<tspan class="s">L</tspan>/dt) Δh<tspan class="s">vap</tspan> = Q<tspan class="s">VI</tspan> − Q<tspan class="s">IL</tspan> + S<tspan class="s">be</tspan> − S<tspan class="s">bc</tspan> + η Q<tspan class="s">V,in</tspan></text>
+
+  <text x="850" y="312" font-size="15" font-weight="bold" fill="#1a1a1a">Nomenclature</text>
+  <text x="850" y="336" font-size="12">z: height above bottom pole;  H = d<tspan class="s">i</tspan></text>
+  <text x="850" y="356" font-size="12">z<tspan class="s">i</tspan> = z<tspan class="s">i</tspan>(V<tspan class="s">L</tspan>): liquid height;  L<tspan class="s">dry</tspan> = H − z<tspan class="s">i</tspan></text>
+  <text x="850" y="376" font-size="12">A(z) = π z (d<tspan class="s">i</tspan> − z): cross-section area</text>
+  <text x="850" y="396" font-size="12">ξ<tspan class="s">L</tspan> = z/z<tspan class="s">i</tspan>,  ξ<tspan class="s">V</tspan> = (z − z<tspan class="s">i</tspan>)/L<tspan class="s">dry</tspan></text>
+  <text x="850" y="416" font-size="12">T<tspan class="s">L</tspan>, T<tspan class="s">V</tspan>: liquid / vapor temperature</text>
+  <text x="850" y="436" font-size="12">T<tspan class="s">i</tspan> = T<tspan class="s">sat</tspan>(P): interface temperature</text>
+  <text x="850" y="456" font-size="12">ρ<tspan class="s">L</tspan>, ρ<tspan class="s">V</tspan>: mean densities;  P: pressure</text>
+  <text x="850" y="476" font-size="12">V<tspan class="s">L</tspan>, V<tspan class="s">V</tspan>: phase volumes;  B<tspan class="s">L</tspan>: evaporated mass</text>
+  <text x="850" y="496" font-size="12">T<tspan class="s">air</tspan>: ambient temperature</text>
+  <text x="850" y="516" font-size="12">U<tspan class="s">L</tspan>, U<tspan class="s">V</tspan>: wall heat-transfer coefficients</text>
+  <text x="850" y="536" font-size="12">d<tspan class="s">i</tspan>, d<tspan class="s">o</tspan>: inner / outer diameter</text>
+  <text x="850" y="556" font-size="12">η: share of vapor-wall heat sent to interface</text>
+  <text x="850" y="576" font-size="12">Δh<tspan class="s">vap</tspan>: latent heat (Peng–Robinson)</text>
+
+  <text x="850" y="612" font-size="15" font-weight="bold" fill="#1a1a1a">Boundary / closure conditions</text>
+  <text x="850" y="634" font-size="12">Poles: ∂T/∂ξ = 0 (T<tspan class="s">L,1</tspan> and T<tspan class="s">V,nV</tspan>)</text>
+  <text x="850" y="654" font-size="12">Interface: T<tspan class="s">L,nL</tspan> = T<tspan class="s">V,1</tspan> = T<tspan class="s">sat</tspan>(P)</text>
+  <text x="850" y="674" font-size="12">Closed tank: V<tspan class="s">L</tspan> + V<tspan class="s">V</tspan> = V<tspan class="s">tank</tspan>, total mass fixed</text>
+  <text x="850" y="694" font-size="12">Dots: grid nodes (uniform in ξ<tspan class="s">L</tspan> and ξ<tspan class="s">V</tspan>)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMmRhNTQ5Ni0wYmU1LTRkODQtYjliMS03ZDRkNzUxMDRhOWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIckRPV1146xlq/t6fwuh+4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNjViZGYyNC02ZTJhLTQ4NzQtOWVmMi03YzljZGYwN2U1MmZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo3inGE9GygI6fgyE82V1V+AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglC8t7nibTDI98ZUAWsW0nHPd4ACFkSXzle1n8ZMCaaekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAh2Y2KyXF4sk9H7youfI7cAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIO/ZgvPz2y/iqHIeK84AYVxofb22PlFpLhD0Le/uFFWwZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTScZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMyZGE1NDk2LTBiZTUtNGQ4NC1iOWIxLTdkNGQ3NTEwNGE5ZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVmNzgyYjIxLWJjYWUtNDE3OC05MmE4LWY1ZTIyZGYwMzM3Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCULy3ueJtMMj3xlQBaxbScc93gAIWRJfOV7WfxkwJpp6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJbXjM8C+jcL0RKSOQAiV+y0hxDfJ+09q+D5F/0liB4SiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggnJcAxPBANB9+domzgRDkbLCqnDssdr//oyY8Xaw55Ap0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAJmlIv2IgZBkJo49diZnOQbtqGqvbuZLP3wqm54AxM58ppx7VKHGL0gGtbTVZtlMu6/Ryn8AEpUqA/OBOguM4I=</c2pa:manifest></metadata></svg>
