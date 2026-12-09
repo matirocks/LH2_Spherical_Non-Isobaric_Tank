@@ -1,0 +1,45 @@
+Necesito que organices toda esta información que tengo suelta y me armes la documentación completa en formato Markdown (`modelo.md`) para mi código en Julia `LH2_1D_pressurization.jl`. Adjunto un PDF con todas las ecuaciones matemáticas hechas a mano/en limpio para que las integres en el documento en el orden lógico correcto. 
+
+Aquí tienes mis notas desordenadas, parámetros, supuestos, estructura de funciones y conclusiones que debes ordenar y redactar bien:
+
+- **De qué trata el modelo:** Es un modelo 1D no isobárico de un tanque esférico cerrado de hidrógeno líquido (LH2) sin entrada, salida ni venteo. Modela 1D líquido + 1D vapor como un sistema diferencial-algebraico (DAE) usando termodinámica de Peng-Robinson. Usa unidades SI, base másica, y la coordenada vertical $z$ se mide desde el polo inferior del tanque.
+- **Condiciones por defecto (cambiables para otros tanques, son solo de prueba):** Presión inicial $P_0 = 8.82$ bar, temperatura inicial de saturación $T_{sat}(P_0) \approx 30.5$ K (por Antoine), fracción inicial de líquido $LF_0 = 0.95$ (lo que da $z_i \approx 2.36$ m y $L_{dry} \approx 0.37$ m), temperatura ambiente $T_{air} = 293.15$ K, coeficiente global de pared $U = 0.00373$ W/(m²·K) (aprox. 23 W en toda la carcasa en $t=0$, ~1 W/m²). El calor entra desde el ambiente a través de la pared aislada.
+- **Por qué es 1D:** Al ser esférico, se asume 1D considerando que no hay cambios angulares (la radiación es igual en todos los ángulos theta) y los únicos cambios de temperatura vienen del radio/altura, simplificando Navier-Stokes no estacionario. Predice evolución de presión, perfiles de temperatura de cada fase, posición de la interfaz y tasa de evaporación (boil-off).
+- **Cómo emerge la presión:** No hay una EDO explícita para $dP/dt$. Al entrar calor, ocurren varias cosas simultáneamente: el líquido se calienta y expande (baja su densidad media), como el volumen es fijo sube la interfaz y se achica el vapor; pasa masa del líquido al vapor por evaporación aumentando la densidad del vapor; la ecuación de estado del vapor (Peng-Robinson) amarra $P$ con la densidad y temperatura del vapor forzando a que suba la presión; y la condición de saturación $T_i = T_{sat}(P)$ sube la temperatura de la interfaz cambiando los flujos conductivos $Q_{IL}$ y $Q_{VI}$. El solver DAE resuelve todo esto junto en cada paso.
+- **Fenómenos y supuestos clave (haz tablas para esto):**
+  - Filtración de calor por la pared hacia líquido y vapor (fuente volumétrica proporcional a $T_{air}-T$).
+  - Conducción transitoria 1D en cada fase con área transversal variable $A(z)$.
+  - Evaporación/condensación en la interfaz con calor latente $\Delta h_{vap}$ dando $\dot{B}_L = dB_L/dt$.
+  - Expansión térmica del líquido y movimiento de interfaz (malla móvil con coordenadas normalizadas $\xi_L, \xi_V \in [0,1]$).
+  - Presión uniforme (sin ecuación de momentum, velocidades bajas y cabeza hidrostática despreciable frente a varios bar).
+  - Tanque rígido cerrado: $V_L + V_V = V_{tank}$ y masa total constante.
+  - Equilibrio termodinámico en la interfaz: $T_i = T_{sat}(P)$, sin resistencia cinética.
+  - Propiedades: densidades desde Peng-Robinson con traslación de volumen constante de Péneloux (calibrada en $P_0$ porque PR puro sobreestima la densidad del LH2 en ~25% a 20K y ~4% a 30K). En cambio, $c_{p,L}$, $k_L$, $k_V$ y $c_{p,V}$ son constantes ($c_{p,V}$ evaluado una vez como gas real en $T_{sat}(P_0), P_0$). Capacidad calorífica de gas ideal $c_p^0 = \frac{5}{2}R_s$ (rotación congelada, válido para $T \lesssim 60$ K).
+  - Inercia térmica de la pared despreciada y $U$ constante.
+  - Una fracción $\eta$ (por defecto 0.97) del calor que entra por la pared seca (lado vapor) va directo a la interfaz, y $1-\eta$ calienta el vapor (heredado de la estructura del modelo de referencia `CryoEvap.jl`).
+  - Líquido sobrecalentado y vapor subenfriado relajan hacia $T_i$ con tasas de primer orden $\alpha_{neq}$ y $\alpha_{cond}$.
+  - H2 puro, se ignora conversión orto-para.
+- **Detalles de discretización y sistema DAE:**
+  - Diferencias finitas de segundo orden en $n$ nodos uniformes por fase ($n_L = n_V = 41$ por defecto), integración espacial con regla del trapecio.
+  - Vector de estado $\mathbf{u} = [V_L, V_V, \rho_L, \rho_V, B_L, P, T_{L,1..n_L}, T_{V,1..n_V}]$ (88 incógnitas en total con 41 nodos).
+  - En $t=0$ todo está saturado a $T_{sat}(P_0)$, $B_L = 0$.
+  - `differential_vars` marca como algebraicas a $P$ y a los 4 nodos de borde/interfaz (polo inferior, interfaz líquido, interfaz vapor, polo superior).
+  - En `solve_tank` se arma el `DAEProblem` con paso inicial `dt = 1e-3` s, salida cada 600 s por 24 horas por defecto, tolerancias `reltol = 1e-6`, `abstol = 1e-8`, `initializealg = NoInit()`.
+- **Estructura del código `LH2_1D_pressurization.jl` (haz una referencia función por función):**
+  - Constantes: `Ru`, `M_H2`, `Rs` (~4124.5 J/(kg·K)), `Tc` (33.145 K), `Pc` (12.964 bar), `ω` (-0.219), `κ`, `S2`, `ac`, `b`, `cp0`, `cv0`.
+  - Funciones termodinámicas: `antoine_P`, `antoine_T`, `sq`, `a_pr`, `da_pr`, `d2a_pr`, `P_pr`, `dPdT_v`, `dPdv_T`, `Lg`, `u_res`, `cv_res`, `h_res`, `volume_roots`, `v_liq`, `v_vap`, `c_shift`, `ρ_L`, `ρ_V`, `Δh_vap`, `cp_real_V`.
+  - Struct `Tank1D` (`Base.@kwdef`) con campos: `geometry` (`:sphere`), `d_i` (2.73 m), `d_o` (2.735 m), `LF_0` (0.95), `P0` (8.82e5 Pa), `T_air` (293.15 K), `U_L` y `U_V` (0.00373), `eta` (0.97), `n_L` y `n_V` (41), `cp_L` (29.403 kJ/(kg·K)), `k_L` (0.09 W/(m·K)), `cp_V` (`NaN` para calcularlo en $P_0$), `k_V` (0.04 W/(m·K)), `rho_L_ref` (52.8 kg/m³). Y funciones geométricas/auxiliares: `zmax`, `tank_volume`, `area`, `darea`, `height_from_volume` (con $\phi$ acotado en $[10^{-9}, 1-10^{-9}]$ para evitar singularidades en los polos), `c_shift(t)`, `cp_vapour(t)`, `trap_w(n)`.
+  - Función principal de residuos `dae_nonisobaric!(res, du, u, tank, t)`: explica los pasos en orden (desempaquetar estados, geometría e interfaz, promedios con trapecio, propiedades en interfaz, propiedades de fase, flujos en interfaz con derivadas unilaterales, bucle líquido, bucle vapor, ensamblaje de los residuos).
+  - Funciones `initial_conditions(tank)` y `solve_tank(tank; ...)`.
+- **Limitaciones conocidas:**
+  - Falta el término de trabajo de presión ($dP/dt$) en las ecuaciones de energía (la compresión del vapor es relevante al subir varios bar; `dP` está disponible en el residuo pero no se usa).
+  - Propiedades térmicas constantes ($c_{p,L}, k_L, k_V, c_{p,V}$).
+  - Parámetros empíricos ($\eta, \alpha_{neq}, \alpha_{cond}$) sin valor de primeros principios que deben calibrarse con datos.
+  - Sin convección natural, inercia térmica de pared ni conversión orto-para.
+- **Comparación con modelo cilíndrico (`CryoEvap.jl` de F. Huerta) y Conclusiones:**
+  - Comparando con `CryoEvap.jl`, ambos muestran un aumento de presión aproximadamente lineal/constante en el tiempo, pero en el cilíndrico de CryoEvap la subida es de ~0.4 bar en 24 h mientras que en este modelo esférico es de ~1.1 bar (el gráfico de CryoEvap está en `Tank_Pressure_CryoEvap.jpeg` en el repositorio).
+  - Aunque parezca poca diferencia, el control de presión es crítico para evaluar eficiencia en transporte de LH2; esto sugiere que los tanques cilíndricos podrían ser más favorables que los esféricos bajo estas condiciones.
+  - La falta de convección y conversión orto-para limita la transferencia de calor real y puede subestimar la presurización. Además, usar Peng-Robinson hace que el modelo falle si se acerca mucho al punto crítico. El modelo adapta la metodología de `CryoEvap.jl` calculando la presión indirectamente vía restricciones algebraicas de masa y energía.
+- **Referencias y declaración de uso de IA:**
+  - Incluye una sección de declaración de uso de IA explicando que la base física, las ecuaciones en papel y el prototipo geométrico en Python fueron hechos por mí, y que se usó IA para traducir las ecuaciones a Julia, estructurar los residuos de presión y organizar esta documentación a partir de mis notas, además de generar `physical_schematic.svg` a partir de un dibujo mío a mano.
+  - Incluye las referencias bibliográficas estándar: Peng & Robinson (1976), Péneloux et al. (1982), Leachman et al. (2009), Poling et al. (2001), Bird et al. (2002), Brenan et al. (1996), Rackauckas & Nie (2017 - DifferentialEquations.jl), `CryoEvap.jl` (repositorio del curso) y NIST Chemistry WebBook (repositorio del curso).
