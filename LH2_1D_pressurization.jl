@@ -211,10 +211,6 @@ function dae_nonisobaric!(res, du, u, tank::Tank1D, t)
     Q_VI  = tank.k_V * A_i * d1fwd_V / L_dry      # heat from vapor into interface
     Q_Vin = tank.U_V * π * tank.d_o * L_dry * (tank.T_air - T_Vavg)   # vapor wall
 
-    # --- bottom source (cylinder with Robin only) distributed across liquid volume ---
-    S_bot = (tank.geometry === :cylinder && tank.boundary_bot === :Robin) ?
-            tank.U_bot * area(tank, 0.0) * (tank.T_air - T_L[1]) / V_L : zero(TT)
-
     # --- liquid PDE (internal nodes) ---
     dTL_calc = zeros(TT, nL)
     S_be = zero(TT)
