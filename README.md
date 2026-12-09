@@ -6,3 +6,13 @@ In the present day, day utilization of new clean energy is the main focus amongs
 Now the main problem with spherical tanks is that they are rarely used. Due to this, by reviewing CryoEvap.jl, the code uses a similar approach, where the pressure is derived among the different equations that restrict it, so as not to calculate dP/dt directly, which could result in a more expensive model. The main problem with CryoEvap.jl is precisely the geometry, thanks to the fact that it uses a cylindrical geomtetry instead of a spherical. This makes it so that the thermodynamics and the calculations of BOG, temperature, volume and height of the liquid are all different, not just the transversal area. This complicated things due to the fact that everything depended on the height of the liquid which in turn depended on everything else. This problem was mended by using the approach of CryoEvap already mentioned.
 
 In the file Tank Pressure.jpeg, you can find the main results for the pressurization and the rate of pressurization with respect to time.
+
+
+## Bibliography
+[1] Wawrrzinek, K.; Keller, C. Industrial Hydrogen Production & Technology, 2007.
+
+[2] Berstad, D.; Gardarsdottir, S.; Roussanaly, S.; Voldsund, M.; Ishimoto, Y.; Nekså, P. Liquid Hydrogen as Prospective Energy Carrier: A Brief Review and Discussion of Underlying Assumptions Applied in Value Chain Analysis. Renew. Sustain. Energy Rev. 2022, 154, 111772. https://doi.org/10.1016/j.rser.2021.111772
+
+[3] Huerta, F.; Vesovic, V. A Realistic Vapour Phase Heat Transfer Model for the Weathering of LNG Stored in Large Tanks. Energy 2019, 174, 280–291. https://doi.org/10.1016/j.energy.2019.02.174
+
+[4] Çetinkaya, S. A.; Korkmaz, S. A.; Bimbo, N.; Afshan, S. Advancements and Challenges in Liquid Hydrogen Storage Tank Design for Maritime Applications. Energy Storage 2026, 8 (5), e70475. https://doi.org/10.1002/est2.70475
